@@ -1,6 +1,6 @@
 # IoT RFID Attendance System
 
-![RFID attendance device](docs/images/device.jpg)
+<p align="center"><img src="docs/images/device.jpg" alt="RFID attendance device" width="320"></p>
 
 An attendance system built on an ESP8266 and an RC522 RFID reader. A person taps their card on the reader. The ESP8266 sends the card UID over Wi-Fi to a Node.js API, which records the check-in or check-out in a MySQL database. The device shows the result on an LCD and plays a sound on a buzzer. A web dashboard updates in real time through Pusher events.
 
@@ -33,7 +33,7 @@ flowchart LR
 
 ## Hardware and wiring
 
-![Wiring diagram](docs/images/wiring.png)
+<p align="center"><img src="docs/images/wiring.png" alt="Wiring diagram" width="560"></p>
 
 See [firmware/README.md](firmware/README.md) for the pin table, the libraries and the wiring notes.
 

@@ -26,7 +26,7 @@ These are the libraries whose APIs the code uses:
 
 ## Wiring
 
-![Wiring diagram](../docs/images/wiring.png)
+<p align="center"><img src="../docs/images/wiring.png" alt="Wiring diagram" width="560"></p>
 
 The excerpt does not define the pins, so the table only lists the ESP8266's fixed hardware pins plus the ones you choose in `setup()`.
 
