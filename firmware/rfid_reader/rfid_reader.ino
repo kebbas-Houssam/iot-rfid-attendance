@@ -1,11 +1,83 @@
-// RFID attendance reader: ESP8266 + RC522 + I2C LCD + buzzer
+// RFID attendance reader: ESP8266 (Wemos D1 mini) + RC522 + 16x2 I2C LCD + buzzer
 //
-// EXCERPT: this file contains the main loop() only. The includes, object and
-// pin definitions (mfrc522, lcd, buzzer), the melody table and setup()
-// (Wi-Fi connection, SPI/RC522 and LCD initialisation) are not included yet.
+// Reads a card UID, sends it to the backend (POST /auth/authenticatePerson),
+// shows the reply on the LCD and plays a melody when access is granted.
 //
-// The server URL comes from config.h (copy ../config.example.h to config.h).
+// Configuration: copy ../config.example.h to config.h (same folder as this
+// sketch) and set WIFI_SSID, WIFI_PASSWORD and SERVER_URL.
+
+#include <ESP8266WiFi.h>
+#include <ESP8266HTTPClient.h>
+#include <WiFiClient.h>
+#include <SPI.h>
+#include <MFRC522.h>
+#include <Wire.h>
+#include <LiquidCrystal_I2C.h>
+#include <ArduinoJson.h>
+
 #include "config.h"
+
+// ---------------------------------------------------------------------------
+// Pins (see firmware/README.md and docs/images/wiring.png)
+// RC522 uses hardware SPI: SCK = D5, MISO = D6, MOSI = D7.
+// LCD uses the default I2C pins: SDA = D2, SCL = D1.
+// ---------------------------------------------------------------------------
+#define SS_PIN  D8   // RC522 SDA (SS)
+#define RST_PIN D3   // RC522 RST
+const int buzzer = D0;
+
+MFRC522 mfrc522(SS_PIN, RST_PIN);
+LiquidCrystal_I2C lcd(0x27, 16, 2);   // I2C address 0x27 (use 0x3F for some modules)
+
+// ---------------------------------------------------------------------------
+// Access-granted melody: {note, duration} pairs. loop() plays every note at
+// 1 kHz and uses only the durations (4 = quarter note, 8 = eighth note...).
+// ---------------------------------------------------------------------------
+int tempo = 180;
+int melody[] = {
+  0, 8,
+  0, 8,
+  0, 4,
+};
+int notes = sizeof(melody) / sizeof(melody[0]) / 2;
+int wholenote = (60000 * 4) / tempo;
+int divider = 0, noteDuration = 0;
+
+void showIdleScreen() {
+  lcd.clear();
+  lcd.backlight();
+  lcd.setCursor(0, 0);
+  lcd.print("RFID Card Reader");
+  lcd.setCursor(0, 1);
+  lcd.print("Scan a card...");
+}
+
+void setup() {
+  Serial.begin(115200);
+  pinMode(buzzer, OUTPUT);
+
+  lcd.init();
+  lcd.backlight();
+  lcd.setCursor(0, 0);
+  lcd.print("Connecting WiFi");
+
+  WiFi.mode(WIFI_STA);
+  WiFi.begin(WIFI_SSID, WIFI_PASSWORD);
+  Serial.print("Connecting to Wi-Fi");
+  while (WiFi.status() != WL_CONNECTED) {
+    delay(500);
+    Serial.print(".");
+  }
+  Serial.println();
+  Serial.print("Connected, IP: ");
+  Serial.println(WiFi.localIP());
+
+  SPI.begin();
+  mfrc522.PCD_Init();
+  Serial.println("Approximate your card to the reader...");
+
+  showIdleScreen();
+}
 
 void loop() {
   // Look for new cards

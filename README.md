@@ -37,8 +37,6 @@ flowchart LR
 
 See [firmware/README.md](firmware/README.md) for the pin table, the libraries and the wiring notes.
 
-> The sketch in this repository is an excerpt (`loop()` only). `setup()`, the includes and the pin definitions are not included yet.
-
 ## API contract
 
 Base URL: `http://<SERVER_IP>:3001`
@@ -109,10 +107,10 @@ The API must be reachable from the ESP8266. Run it on a machine on the same netw
 
 ### 2. Firmware (ESP8266)
 
-1. Install the Arduino IDE, the **ESP8266** board package and the libraries the sketch uses (for example **MFRC522**).
+1. Install the Arduino IDE, the **esp8266** board package and the libraries listed in [firmware/README.md](firmware/README.md): MFRC522, ArduinoJson and LiquidCrystal I2C.
 2. Copy `firmware/config.example.h` to `firmware/rfid_reader/config.h` and fill in your Wi-Fi SSID and password and the server address.
 3. **Set the server's IP address** (for example `http://<SERVER_IP>:3001`), **not `localhost`**. On the ESP8266, `localhost` means the board itself.
-4. Add your `setup()` and definitions (see the note above), select your ESP8266 board and its port, then upload the sketch.
+4. Select **LOLIN(WEMOS) D1 R2 & mini** and its port, then upload `firmware/rfid_reader/rfid_reader.ino`. Open the serial monitor at 115200 baud to see the UIDs that are read.
 
 `config.h` is listed in `.gitignore`, so your credentials stay out of git.
 
