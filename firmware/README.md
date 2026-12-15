@@ -4,8 +4,6 @@
 
 `setup()` connects to Wi-Fi, starts the RC522 and the LCD, then shows the idle screen. `loop()` handles each card scan.
 
-> **Note:** `loop()` is the original project code. The includes, pin definitions, melody and `setup()` were rewritten later, with the pins taken from the wiring diagram. Check the pins against your own board.
-
 ## What `loop()` does
 
 1. Waits for a card (`PICC_IsNewCardPresent` / `PICC_ReadCardSerial`).
