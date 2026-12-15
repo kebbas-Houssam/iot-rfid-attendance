@@ -118,7 +118,7 @@ The API must be reachable from the ESP8266. Run it on a machine on the same netw
 
 ## Tech stack
 
-- **Hardware:** ESP8266, RC522 RFID reader, LCD, buzzer
+- **Hardware:** ESP8266 (Wemos D1 mini), RC522 RFID reader, LCD, buzzer
 - **Firmware:** Arduino (C++)
 - **Backend:** Node.js, Express, Prisma ORM, MySQL
 - **Real-time:** Pusher

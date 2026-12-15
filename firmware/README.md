@@ -30,7 +30,7 @@ These are the libraries whose APIs the code uses:
 
 The excerpt does not define the pins, so the table only lists the ESP8266's fixed hardware pins plus the ones you choose in `setup()`.
 
-| Module | Module pin | ESP8266 (NodeMCU) | Notes |
+| Module | Module pin | ESP8266 (Wemos D1 mini) | Notes |
 |---|---|---|---|
 | RC522 | SCK | D5 (GPIO14) | Hardware SPI |
 | RC522 | MISO | D6 (GPIO12) | Hardware SPI |
