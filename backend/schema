@@ -1,0 +1,54 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "./generated/client"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Person {
+  id         Int       @id @default(autoincrement())
+  firstName  String
+  lastName   String
+  rfId       String    @unique
+  role       String?   @default("student")
+  authorized Boolean?  @default(true)
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
+  Session    Session[]
+
+  @@map("person")
+}
+
+model Session {
+  id        Int       @id @default(autoincrement())
+  startedAt DateTime  @default(now())
+  endedAt   DateTime?
+  person    Person    @relation(fields: [personId], references: [id])
+  personId  Int // Foreign key referencing the Person model
+
+  @@map("session")
+}
+
+model Notification {
+  id        Int      @id @default(autoincrement())
+  rfId      String
+  createdAt DateTime @default(now())
+  status    String?  @default("not Added")
+
+  @@map("notification")
+}
+
+model Notificationsnum {
+  id     Int @id @default(autoincrement())
+  number Int
+}
+

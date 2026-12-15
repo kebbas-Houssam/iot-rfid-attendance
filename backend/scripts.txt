@@ -1,0 +1,5 @@
+npm i prisma @prisma/client
+npx prisma init
+npx prisma db push 
+npx prisma migrate reset
+npx prisma migrate dev --name wtvr

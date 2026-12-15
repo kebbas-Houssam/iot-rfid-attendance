@@ -1,0 +1,15 @@
+# Secrets
+.env
+.env.*
+!.env.example
+firmware/**/config.h
+firmware/**/secrets.h
+
+# Node
+node_modules/
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
